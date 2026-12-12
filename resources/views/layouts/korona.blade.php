@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('tytul', 'Korona Gór Polski')</title>
     <link rel="stylesheet" href="{{ asset('css/korona.css') }}">
+    @livewireStyles
 </head>
 <body>
     <header class="pasek">
@@ -13,6 +14,9 @@
             <nav class="menu">
                 <a href="{{ route('start') }}" @class(['aktywny' => request()->routeIs('start')])>Start</a>
                 <a href="{{ route('szczyty.index') }}" @class(['aktywny' => request()->routeIs('szczyty.*')])>Szczyty</a>
+                @auth
+                    <a href="{{ route('korona.moja') }}" @class(['aktywny' => request()->routeIs('korona.moja')])>Moja Korona</a>
+                @endauth
             </nav>
             <div class="konto">
                 @auth
@@ -31,5 +35,6 @@
     <main class="strona">
         @yield('content')
     </main>
+    @livewireScripts
 </body>
 </html>

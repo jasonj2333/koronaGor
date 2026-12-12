@@ -17,11 +17,22 @@ class SzczytController extends Controller
         return view('szczyty.index', ['szczyty' => $szczyty]);
     }
 
-    public function show(Szczyt $szczyt)
+    public function show(Request $request, Szczyt $szczyt)
     {
         $szczyt->load('pasmo');
 
-        return view('szczyty.show', ['szczyt' => $szczyt]);
+        $mojeZdobycie = null;
+        if ($request->user()) {
+            $mojeZdobycie = $request->user()
+                ->zdobycia()
+                ->where('szczyt_id', $szczyt->id)
+                ->first();
+        }
+
+        return view('szczyty.show', [
+            'szczyt' => $szczyt,
+            'mojeZdobycie' => $mojeZdobycie,
+        ]);
     }
 
     // private function listaSzczytow() : array

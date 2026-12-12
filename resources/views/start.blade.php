@@ -13,6 +13,7 @@
         @auth
             <p>Cześć, {{ auth()->user()->name }}! Wybierz szczyt i zapisz wejście.</p>
             <p class="przyciski">
+                <a class="przycisk przycisk-drugi" href="{{ route('korona.moja') }}">Moja Korona</a>
                 <a class="przycisk przycisk-drugi" href="{{ route('szczyty.index') }}">Lista szczytów</a>
             </p>
         @else

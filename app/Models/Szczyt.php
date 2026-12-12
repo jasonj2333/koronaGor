@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 class Szczyt extends Model
@@ -21,5 +22,10 @@ class Szczyt extends Model
     public function getRouteKeyName() : string
     {
         return 'slug';
+    }
+
+    public function zdobycia(): HasMany
+    {
+        return $this->hasMany(Zdobycie::class);
     }
 }
